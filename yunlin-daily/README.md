@@ -4,8 +4,8 @@
 
 ## 網站網址
 
-- GitHub Pages：（上線後補上）
-- Netlify（備用）：（上線後補上）
+- GitHub Pages：https://yang12ming14jie.github.io/yunlin-daily/
+- Netlify（備用）：https://yunlin-daily.netlify.app/
 
 ## 功能
 
