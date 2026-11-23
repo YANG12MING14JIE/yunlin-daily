@@ -93,7 +93,7 @@ p{margin:0}
 .when{font-size:14px;color:var(--ink)}
 .desc{font-size:14px;color:var(--mute)}
 .ref{font-size:13px;text-decoration:none;white-space:nowrap}
-.item.off{opacity:.6}
+/* 非當令品項與其他品項同樣全彩顯示（不淡化，避免被誤認為缺貨或不可選）；改以排序在後與「非當令」標籤區分 */
 .only .item.off{display:none}
 .b{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
 .b.on{background:var(--acc);color:light-dark(#fff,#10130e)}
@@ -123,6 +123,7 @@ p{margin:0}
 .info h3{font-size:20px;color:var(--deep);margin-bottom:6px}
 .route{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
 .route h3{color:var(--deep)}
+.nw{white-space:nowrap}
 .stops{list-style:none;margin:16px 0 0;padding:0;counter-reset:s}
 .stops li{position:relative;padding:0 0 18px 46px;counter-increment:s}
 .stops li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--acc);color:light-dark(#fff,#10130e);font-weight:700;display:grid;place-items:center}
@@ -516,7 +517,8 @@ $('#mapsvg').addEventListener('keydown',(e)=>{const p=e.target.closest('.ft');if
 // ===== 本季路線 =====
 function renderRoute(s){
   const stops=ROUTES[s];
-  $('#t-route').textContent=`${SEASONS[s].n}季路線：${stops.map((n)=>SHORT[n]).join(' → ')}`;
+  // 每個地名包成不換行的 span，窄螢幕只會在箭頭處換行（地名為固定字串，可安全使用 innerHTML）
+  $('#t-route').innerHTML=`${SEASONS[s].n}季路線：${stops.map((n)=>`<span class="nw">${SHORT[n]}</span>`).join(' → ')}`;
   $('#stops').innerHTML=stops.map((n)=>{
     if(n==='虎尾鎮')return `<li><b>虎尾</b><p>起點：高鐵雲林站、YCDC 虎尾館<a class="ref" href="#ref-3">〔3〕</a></p></li>`;
     const here=ITEMS.filter((it)=>it.t.includes(n));
