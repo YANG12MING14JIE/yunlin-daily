@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>雲林日常四季選物</title>
-<meta name="description" content="雲林日常：依節氣四季，推薦西螺、二崙・崙背、斗南、古坑的當令好物、產地故事與選物路線。">
+<meta name="description" content="雲林日常：依節氣四季，推薦雲林 20 個鄉鎮市（山線、平原、海線）的當令好物、產地故事，每季三條選物路線。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--s);over
 img,svg{max-width:100%}
 a{color:var(--deep)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-h1,h2,h3{font-family:var(--d);line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--d);line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
 h2{font-size:clamp(30px,3.4vw,40px);color:var(--deep)}
 h3{font-size:22px}
 p{margin:0}
@@ -70,6 +70,7 @@ p{margin:0}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
 .chips li{background:color-mix(in srgb,var(--bg) 84%,transparent);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px}
 .chips b{color:var(--deep)}
+.chips a{color:var(--deep);font-weight:700;text-decoration:none}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--band);color:#fff;text-decoration:none;font-weight:700}
 .btn.ghost{background:color-mix(in srgb,var(--bg) 86%,transparent);color:var(--ink);border:1px solid var(--line)}
@@ -78,11 +79,23 @@ p{margin:0}
 .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
 .toggle{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px;background:var(--card)}
 .toggle input{width:20px;height:20px;accent-color:var(--band);margin:0}
-.regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+/* v1.3：選物依山線、平原、海線分區，每區內為鄉鎮卡片 */
+#regions{display:grid;gap:40px}
+.zone-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--deep)}
+.zone-h h3{font-size:30px;color:var(--deep)}
+.zone-h span{font-size:15px;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--chip);border-radius:999px;width:max-content;max-width:100%}
+.seg button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:700 16px var(--s);cursor:pointer}
+.seg button:hover{background:color-mix(in srgb,var(--band) 12%,transparent)}
+.seg button[aria-pressed=true]{background:var(--band);color:#fff}
+.badges{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:-8px 0 26px;padding:0;font-size:14px;color:var(--mute)}
+.badges li{display:flex;align-items:center;gap:6px}
+.regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 @media(max-width:760px){.regions{grid-template-columns:minmax(0,1fr)}}
 .region{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 8px}
 .rh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
-.rh h3{color:var(--deep)}
+.rh h4{font-size:22px;color:var(--deep)}
 .tag{font:700 15px var(--d);color:var(--acc)}
 .count{margin-left:auto;font-size:14px;color:var(--mute);white-space:nowrap}
 .story{margin-top:8px;font-size:15px;color:var(--mute)}
@@ -100,29 +113,36 @@ p{margin:0}
 .b.all{background:var(--chip);border-color:var(--line)}
 .b.exp{border:1px dashed var(--deep);color:var(--deep)}
 .b.no{border-color:var(--line);color:var(--mute)}
+/* 在地特產：資料未標示產季，不掛「當令」 */
+.b.loc{border-color:var(--deep);color:var(--deep)}
 .buy{margin-top:22px;font-size:15px}
 /* 地圖與路線 */
 .mapgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px 40px;align-items:start}
 @media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
 .fig{position:relative;aspect-ratio:640/470;margin-top:18px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.tw{fill:light-dark(#e3e7dd,#252c22);stroke:var(--bg);stroke-width:1.2}
-.ft{fill:var(--deep);stroke:var(--bg);stroke-width:1.5;cursor:pointer;opacity:.88}
-.ft:hover,.ft:focus,.ft.sel{opacity:1;stroke:var(--acc);stroke-width:3;outline:none}
+/* v1.3：20 個鄉鎮都可點選；本季有當令品項的鄉鎮（.hot）以深色標示 */
+.ft{fill:light-dark(#dfe4d6,#283025);stroke:var(--bg);stroke-width:1.5;cursor:pointer}
+.ft.hot{fill:var(--deep);opacity:.88}
+.ft:hover,.ft:focus,.ft.sel{stroke:var(--acc);stroke-width:3;outline:none}
+.ft.hot:hover,.ft.hot:focus,.ft.hot.sel{opacity:1}
+.ft:not(.hot):hover,.ft:not(.hot):focus,.ft:not(.hot).sel{fill:light-dark(#cfd6c4,#344030)}
 .rt{fill:none;stroke:var(--acc);stroke-width:3;stroke-dasharray:7 6;stroke-linecap:round}
 .stop{fill:var(--acc);stroke:var(--bg);stroke-width:2}
 .stopn{fill:light-dark(#fff,#10130e);font:700 13px var(--s);text-anchor:middle;dominant-baseline:central}
-.lab{font:700 14px var(--s);fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round}
+.lab{font:700 14px var(--s);fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round;dominant-baseline:central}
+.lab.min{font-weight:500;font-size:13px}
 .yc{fill:var(--band);stroke:var(--bg);stroke-width:1.5}
 .rt,.stop,.stopn,.lab,.yc{pointer-events:none}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--mute)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:3px}
+.legend i.off{background:light-dark(#dfe4d6,#283025);border:1px solid var(--line)}
 .side{display:grid;gap:16px}
 .info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px;min-height:64px}
 .info h3{font-size:20px;color:var(--deep);margin-bottom:6px}
 .route{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.route h3{color:var(--deep)}
+.route h3{color:var(--deep);margin-top:16px}
 .nw{white-space:nowrap}
 .stops{list-style:none;margin:16px 0 0;padding:0;counter-reset:s}
 .stops li{position:relative;padding:0 0 18px 46px;counter-increment:s}
@@ -213,10 +233,14 @@ footer{border-top:1px solid var(--line)}
 <section class="band" id="picks" aria-labelledby="t-picks">
   <div class="wrap">
     <div class="sec-head">
-      <div><h2 id="t-picks">本季選物</h2><p class="sub" id="picks-sub">四個產地，每區至少 4 項；當令品項排在前面。</p></div>
-      <label class="toggle" for="only"><input type="checkbox" id="only">只看當令與四季常備</label>
+      <div><h2 id="t-picks">本季選物</h2><p class="sub" id="picks-sub">雲林 20 個鄉鎮市，依山線、平原、海線分區；當令品項排在前面。</p></div>
+      <div class="ctl">
+        <div class="seg" id="zf" role="group" aria-label="依分區篩選"><button type="button" data-z="all" aria-pressed="true">全部</button><button type="button" data-z="mountain" aria-pressed="false">山線</button><button type="button" data-z="plain" aria-pressed="false">平原</button><button type="button" data-z="coast" aria-pressed="false">海線</button></div>
+        <label class="toggle" for="only"><input type="checkbox" id="only">隱藏非當令</label>
+      </div>
     </div>
-    <div class="regions" id="regions"></div>
+    <ul class="badges" aria-label="標籤說明"><li><span class="b on">當令</span>本季盛產</li><li><span class="b all">四季</span>全年都有</li><li><span class="b exp">體驗</span>可規劃參訪</li><li><span class="b loc">在地特產</span>資料未標示產季，不掛當令</li><li><span class="b no">非當令</span>不在本季</li></ul>
+    <div id="regions"></div>
     <p class="buy">想購買：本站以導購為主，可前往 <a href="https://www.yunlingoods.com.tw/">雲林良品電商平台</a><a class="ref" href="#ref-2">〔2〕</a>，或洽詢產地農會與店家。</p>
   </div>
 </section>
@@ -225,17 +249,18 @@ footer{border-top:1px solid var(--line)}
   <div class="wrap mapgrid">
     <div>
       <h2 id="t-map">好物地圖與本季路線</h2>
-      <p class="sub">首波四個產地：西螺、二崙・崙背、斗南、古坑。點地圖上的深色產地，看產地介紹。</p>
-      <div class="fig" id="mapfig"><svg id="mapsvg" role="group" aria-label="雲林縣鄉鎮地圖，標示首波產地、本季路線與 YCDC 館舍"></svg></div>
-      <p class="legend"><span><i style="background:var(--deep)"></i>首波產地</span><span><i style="background:var(--acc);border-radius:50%"></i>本季路線站點</span><span><i style="background:var(--band);transform:rotate(45deg) scale(.8)"></i>YCDC 館舍</span></p>
+      <p class="sub">雲林 20 個鄉鎮市都可點選，深色是本季有當令品項的鄉鎮；每季有山線、平原、海線三條路線。</p>
+      <div class="fig" id="mapfig"><svg id="mapsvg" role="group" aria-label="雲林縣 20 個鄉鎮市地圖，標示本季有當令品項的鄉鎮、選物路線與 YCDC 館舍"></svg></div>
+      <p class="legend"><span><i style="background:var(--deep)"></i>本季有當令品項</span><span><i class="off"></i>其他鄉鎮</span><span><i style="background:var(--acc);border-radius:50%"></i>路線站點</span><span><i style="background:var(--band);transform:rotate(45deg) scale(.8)"></i>YCDC 館舍</span></p>
     </div>
     <div class="side">
     <aside class="route" aria-labelledby="t-route">
+      <div class="seg" id="rtabs" role="group" aria-label="選擇路線"></div>
       <h3 id="t-route">冬季路線</h3>
       <ol class="stops" id="stops"></ol>
-      <p class="small">路線為示意，從高鐵雲林站所在的虎尾出發；實際動線與店家資訊將於實地踏查後更新。</p>
+      <p class="small">路線為示意，三條路線都從高鐵雲林站所在的虎尾出發。山線、平原、海線是團隊整理資料時自訂的分組，非官方行政區劃；實際動線與店家資訊將於實地踏查後更新。</p>
     </aside>
-    <div class="info" id="info" aria-live="polite"><p class="small">點地圖上的深色產地，或用 Tab 鍵選取，這裡會顯示產地介紹。</p></div>
+    <div class="info" id="info" aria-live="polite"><p class="small">點地圖上的任一鄉鎮，或用 Tab 鍵選取，這裡會顯示產地介紹。</p></div>
     </div>
   </div>
 </section>
@@ -269,6 +294,7 @@ footer{border-top:1px solid var(--line)}
     <div>
       <h2 id="t-about">關於雲林日常</h2>
       <p>「雲林日常」是以網站為核心的雲林選物品牌，擔任認識雲林好物的「網路引路人」。我們依節氣把一年分成四季，每季推薦不同產地的當令品項，附上產地故事與選物路線，讓雲林好物從「伴手禮」變成「跟著季節買、跟著產地走」的生活選物。</p>
+      <p id="stat"></p>
       <p>本站為「2026 青年創意提案活動－城市亮點提案」生活風格與特色商業類的提案作品，源自國立雲林科技大學「人工智慧在設計領域上的應用」課程小組專題。</p>
     </div>
     <div>
@@ -286,7 +312,7 @@ footer{border-top:1px solid var(--line)}
   <div class="wrap">
     <h2 id="t-src">資料來源</h2>
     <ol class="refs" id="refs"></ol>
-    <p class="fine">地圖圖資：內政部「鄉鎮市區界線(TWD97經緯度)」（<a href="https://data.gov.tw/dataset/7441">政府資料開放平臺</a>，依政府資料開放授權條款使用），經 taiwan-atlas（MIT 授權）整理。產季為約略範圍，實際依當年氣候與產地狀況為準。</p>
+    <p class="fine">地圖圖資：內政部「鄉鎮市區界線(TWD97經緯度)」（<a href="https://data.gov.tw/dataset/7441">政府資料開放平臺</a>，依政府資料開放授權條款使用），經 taiwan-atlas（MIT 授權）整理。山線、平原、海線分區沿用團隊〈雲林縣各鄉鎮市特產彙整〉的閱讀分組，非官方行政區劃。產季為約略範圍，實際依當年氣候與產地狀況為準；標示「在地特產」的品項，表示資料未標示產季。</p>
     <p class="fine">© 2026 雲林日常團隊｜國立雲林科技大學「人工智慧在設計領域上的應用」課程專題</p>
   </div>
 </footer>
@@ -302,45 +328,117 @@ const SEASONS={
 };
 const ORDER=['spring','summer','autumn','winter'];
 
-// ===== 首波四個產地 =====
+// ===== 三個分區：沿用團隊〈雲林縣各鄉鎮市特產彙整〉的閱讀分組（非官方行政區劃）=====
+const ZONES=[
+  {id:'mountain',n:'山線',d:'東側丘陵與山區'},
+  {id:'plain',n:'平原',d:'濁水溪沖積平原與內陸'},
+  {id:'coast',n:'海線',d:'西側沿海'}
+];
+
+// ===== 20 個鄉鎮市（v1.3 由首波四個產地擴充）：z 為分區、story 為產地介紹、src 為來源編號 =====
 const REGIONS=[
-  {id:'xiluo',name:'西螺鎮',short:'西螺',towns:['西螺鎮'],tag:'醬與米',story:'西螺醬油聞名全臺，以傳統釀造、日曬的黑豆醬油為代表；西螺鎮農會也推出在地米品。',src:[5,8]},
-  {id:'erlun',name:'二崙鄉・崙背鄉',short:'二崙・崙背',towns:['二崙鄉','崙背鄉'],tag:'瓜果與酪農',story:'西瓜、稻米、蔬菜、洋香瓜是二崙、崙背具特色與潛力的農作產業；崙背另有酪農與錦鯉產業。',src:[5]},
-  {id:'dounan',name:'斗南鎮',short:'斗南',towns:['斗南鎮'],tag:'四季田園',story:'水稻一年兩期，鳳梨、竹筍、絲瓜、馬鈴薯依月份輪流登場，一年四季都有當令作物。',src:[7]},
-  {id:'gukeng',name:'古坑鄉',short:'古坑',towns:['古坑鄉'],tag:'山城咖啡',story:'咖啡樹二、三月開花、秋冬採收；冬天有柳丁，清明到端午則是麻竹筍的季節。',src:[11,12,13]}
+  // 山線
+  {id:'douliu',name:'斗六市',short:'斗六',z:'mountain',tag:'魚翅文旦',story:'國內文旦主產地之一，有「魚翅文旦」美譽，市公所舉辦文旦品質評鑑；YCDC 斗六館也在這裡。',src:[48,3]},
+  {id:'gukeng',name:'古坑鄉',short:'古坑',z:'mountain',tag:'山城咖啡',story:'咖啡樹二、三月開花、秋冬採收；冬天有柳丁，清明到端午則是麻竹筍的季節。華山一帶也有苦茶油、筍乾、蜂蜜與柑橘果醬。',src:[11,12,13,45]},
+  {id:'linnei',name:'林內鄉',short:'林內',z:'mountain',tag:'紅透台灣',story:'國內重要的木瓜產區，農會以「紅透台灣」品牌推廣並舉辦木瓜節；近年也產鳳梨、芋頭。',src:[47,46]},
+  {id:'citong',name:'莿桐鄉',short:'莿桐',z:'mountain',tag:'濁水溪蒜頭',story:'雲林大蒜產量約占全台 9 成，每年清明前後進入產季；莿桐另有楊桃與刺桐米。',src:[25,26]},
+  {id:'dounan',name:'斗南鎮',short:'斗南',z:'mountain',tag:'四季田園',story:'水稻一年兩期，鳳梨、竹筍、絲瓜、馬鈴薯依月份輪流登場，一年四季都有當令作物；鎮農會推動馬鈴薯、紅蘿蔔契作與生產履歷。',src:[7,22]},
+  {id:'dapi',name:'大埤鄉',short:'大埤',z:'mountain',tag:'酸菜故鄉',story:'全台酸菜產量第一的鄉鎮；芥菜採收後醃製，可做成酸菜、福菜與梅乾菜。',src:[42,43,79]},
+  // 平原
+  {id:'xiluo',name:'西螺鎮',short:'西螺',z:'plain',tag:'醬與米',story:'西螺醬油聞名全臺，以傳統釀造、日曬的黑豆醬油為代表；西螺鎮農會也推出在地米品，鎮內並有網室蔬菜專業區。',src:[5,8,39]},
+  {id:'erlun',name:'二崙鄉',short:'二崙',z:'plain',tag:'香瓜王國',story:'二崙昔日是全國栽植香瓜最多的地方，設有香瓜批發市場；西瓜種植面積也居全縣之冠。',src:[73,81]},
+  {id:'lunbei',name:'崙背鄉',short:'崙背',z:'plain',tag:'洋香瓜與酪農',story:'雲林洋香瓜種植面積約三分之二集中在崙背；崙背也是酪農區，另有錦鯉產業。',src:[31,32,5]},
+  {id:'huwei',name:'虎尾鎮',short:'虎尾',z:'plain',tag:'毛巾故鄉',story:'高鐵雲林站與 YCDC 虎尾館所在地；埒內是代表性的毛巾產業聚落，2026 年有毛巾故事館揭牌。',src:[3,33,34]},
+  {id:'tuku',name:'土庫鎮',short:'土庫',z:'plain',tag:'花生產區',story:'雲林二期作花生主要分布在元長、土庫、虎尾、北港。',src:[65]},
+  {id:'baozhong',name:'褒忠鄉',short:'褒忠',z:'plain',tag:'蘆筍與花生',story:'縣農會「一鄉一特產」列褒忠蘆筍；褒忠也是花生產區。',src:[22,37]},
+  {id:'dongshi',name:'東勢鄉',short:'東勢',z:'plain',tag:'花生產區',story:'雲林花生產區之一；二期花生採收時，縣府在東勢等 7 個鄉鎮規劃合法曬場。',src:[37,65]},
+  {id:'yuanchang',name:'元長鄉',short:'元長',z:'plain',tag:'黑金剛花生',story:'元長鄉農會以黑金剛花生推動食農教育；牛蒡也是雲林縣的地方特色作物之一。',src:[35,36,58]},
+  {id:'beigang',name:'北港鎮',short:'北港',z:'plain',tag:'花生之都',story:'有「花生之都」之稱，麻油與糕餅是代表產業，縣府曾推動北港糕餅麻油產業發展計畫。',src:[29,30]},
+  {id:'shuilin',name:'水林鄉',short:'水林',z:'plain',tag:'地瓜故鄉',story:'雲林是全台地瓜生產面積與產量最大的縣，水林以台農 57 號黃金地瓜為主。',src:[50,51]},
+  // 海線
+  {id:'mailiao',name:'麥寮鄉',short:'麥寮',z:'coast',tag:'榨菜與養殖',story:'養殖以文蛤、吳郭魚（台灣鯛）和鱸魚為大宗，也有鰻魚、虱目魚、草蝦、蜆仔；冬天是榨菜的採收季。',src:[54,21,75]},
+  {id:'taixi',name:'臺西鄉',short:'臺西',z:'coast',tag:'蚵苗與文蛤',story:'臺西是台灣最主要的蚵苗產地；鄉農會田媽媽開發醃文蛤等海味加工品。',src:[53,52]},
+  {id:'sihu',name:'四湖鄉',short:'四湖',z:'coast',tag:'養殖烏魚',story:'四湖以養殖烏魚為主，與口湖並稱雲林烏魚最大產區；箔子寮漁港是口湖烏魚卵的主要來源。',src:[24]},
+  {id:'kouhu',name:'口湖鄉',short:'口湖',z:'coast',tag:'烏魚子之鄉',story:'口湖以加工烏魚子聞名，早期在地民眾冬天會在家門口曬烏魚子；金湖休閒農業區以「魚」為主題。',src:[24,67,21]}
 ];
+const BYNAME=Object.fromEntries(REGIONS.map((r)=>[r.name,r]));
+const SN=(n)=>BYNAME[n].short;
 
-// ===== 選物品項：s 為當令季節（'all' 為四季常備），exp 為體驗，t 為所在鄉鎮 =====
+// ===== 選物品項 =====
+// t：所在鄉鎮（可多個，第一個為代表產地）；s：當令季節陣列，'all' 為四季常備，'loc' 為在地特產（資料未標示產季，不掛當令）；exp：體驗
 const ITEMS=[
-  {r:'xiluo',t:['西螺鎮'],n:'黑豆醬油',ic:'soy',s:'all',w:'四季',d:'傳統釀造、日曬的西螺代表風味',src:[5]},
-  {r:'xiluo',t:['西螺鎮'],n:'醬油延伸醬料',ic:'sauce',s:'all',w:'四季',d:'西螺大同醬油開發的壽喜燒醬等',src:[10]},
-  {r:'xiluo',t:['西螺鎮'],n:'西螺米',ic:'bag',s:'all',w:'四季',d:'西螺鎮農會「獻納香米」等在地米品',src:[8]},
-  {r:'xiluo',t:['西螺鎮'],n:'金針菇',ic:'enoki',s:['summer'],w:'5 月盛產',d:'西螺鎮的菇類作物',src:[6]},
-  {r:'erlun',t:['二崙鄉','崙背鄉'],n:'西瓜',ic:'watermelon',s:['summer'],w:'5 月盛產',d:'二崙、崙背都是產地',src:[5,6]},
-  {r:'erlun',t:['崙背鄉'],n:'洋香瓜',ic:'melon',s:['summer'],w:'5 月盛產',d:'崙背為甜瓜（洋香瓜）產地',src:[5,6]},
-  {r:'erlun',t:['二崙鄉','崙背鄉'],n:'濁水溪米',ic:'ear',s:'all',w:'四季',d:'二崙、崙背具特色的稻米產業',src:[5]},
-  {r:'erlun',t:['崙背鄉'],n:'乳品',ic:'milk',s:'all',w:'四季',d:'來自崙背的酪農產業',src:[5]},
-  {r:'erlun',t:['崙背鄉'],n:'錦鯉',ic:'koi',s:'all',exp:1,w:'體驗',d:'崙背的錦鯉產業，可規劃為體驗行程',src:[5]},
-  {r:'dounan',t:['斗南鎮'],n:'鳳梨',ic:'pineapple',s:['spring','summer'],w:'3 月中旬至 5 月',d:'從春季延續到初夏',src:[7]},
-  {r:'dounan',t:['斗南鎮'],n:'竹筍',ic:'shoot',s:['spring','summer'],w:'4–7 月',d:'從春末延續到整個夏季',src:[7]},
-  {r:'dounan',t:['斗南鎮'],n:'絲瓜',ic:'loofah',s:['spring','summer','autumn','winter'],w:'3–6 月、9–11 月',d:'一年兩段產季',src:[7]},
-  {r:'dounan',t:['斗南鎮'],n:'馬鈴薯',ic:'potato',s:['winter','spring'],w:'11–2 月',d:'斗南種植約 400 公頃',src:[7]},
-  {r:'dounan',t:['斗南鎮'],n:'紅冠水雞香米',ic:'bag2',s:'all',w:'四季',d:'斗南在地稻米；水稻一期 1–6 月、二期 7–11 月',src:[7,9]},
-  {r:'gukeng',t:['古坑鄉'],n:'咖啡豆',ic:'coffee',s:['autumn','winter'],w:'秋冬採收',d:'古坑咖啡的採收季',src:[13]},
-  {r:'gukeng',t:['古坑鄉'],n:'柳丁',ic:'orange',s:['winter'],w:'冬季，12 月甜度足',d:'春天開花、冬天成熟',src:[12]},
-  {r:'gukeng',t:['古坑鄉'],n:'麻竹筍',ic:'bigshoot',s:['spring','summer'],w:'清明後到端午',d:'古坑的竹筍作物',src:[11]},
-  {r:'gukeng',t:['古坑鄉'],n:'黃金醬筍',ic:'jar',s:'all',w:'四季',d:'古坑麻竹筍加工品',src:[14]},
-  {r:'gukeng',t:['古坑鄉'],n:'苦茶油',ic:'oil',s:'all',w:'四季',d:'產自古坑草嶺',src:[15]},
-  {r:'gukeng',t:['古坑鄉'],n:'咖啡花',ic:'bloom',s:['spring'],exp:1,w:'2–3 月開花',d:'春天看咖啡花開',src:[13]}
+  // ── 山線 ──
+  {t:['斗六市'],n:'文旦',ic:'pomelo',s:['autumn'],w:'白露前後採收（約 9 月）',d:'斗六市農會以「斗農」品牌分級代銷',src:[49,69]},
+  {t:['斗六市'],n:'麥芽酥・花生糖',ic:'candy',s:'all',w:'四季',d:'斗六的伴手禮',src:[59]},
+  {t:['古坑鄉'],n:'咖啡豆',ic:'coffee',s:['autumn','winter'],w:'秋冬採收',d:'古坑咖啡的採收季',src:[13,44]},
+  {t:['古坑鄉'],n:'柳丁',ic:'orange',s:['winter'],w:'冬季，12 月甜度足',d:'春天開花、冬天成熟',src:[12]},
+  {t:['古坑鄉'],n:'麻竹筍',ic:'bigshoot',s:['spring','summer'],w:'清明後到端午',d:'古坑的竹筍作物',src:[11]},
+  {t:['古坑鄉'],n:'黃金醬筍',ic:'jar',s:'all',w:'四季',d:'古坑麻竹筍加工品',src:[14]},
+  {t:['古坑鄉'],n:'苦茶油',ic:'oil',s:'all',w:'四季',d:'產自古坑草嶺',src:[15]},
+  {t:['古坑鄉'],n:'筍乾・蜂蜜・柑橘果醬',ic:'honey',s:'all',w:'四季',d:'古坑華山的在地加工品',src:[45]},
+  {t:['古坑鄉'],n:'咖啡花',ic:'bloom',s:['spring'],exp:1,w:'2–3 月開花',d:'春天看咖啡花開',src:[13]},
+  {t:['林內鄉'],n:'木瓜',ic:'papaya',s:'all',w:'可全年生產',d:'林內「紅透台灣」木瓜，農會每年舉辦木瓜評鑑',src:[47,60,78]},
+  {t:['林內鄉'],n:'鳳梨',ic:'pineapple',s:'loc',w:'產季未標示',d:'近年林內也產鳳梨',src:[46]},
+  {t:['林內鄉'],n:'芋頭',ic:'taro',s:'loc',w:'產季未標示',d:'近年林內也產芋頭',src:[46]},
+  {t:['莿桐鄉'],n:'蒜頭',ic:'garlic',s:['spring'],w:'清明前後進入產季',d:'雲林大蒜產量約占全台 9 成',src:[25]},
+  {t:['莿桐鄉'],n:'楊桃',ic:'starfruit',s:'loc',w:'產季未標示',d:'品種為台農 1 號',src:[26]},
+  {t:['莿桐鄉'],n:'刺桐米',ic:'bag',s:'all',w:'四季',d:'莿桐的在地米品',src:[26]},
+  {t:['斗南鎮'],n:'鳳梨',ic:'pineapple',s:['spring','summer'],w:'3 月中旬至 5 月',d:'從春季延續到初夏',src:[7]},
+  {t:['斗南鎮'],n:'烏殼綠竹筍',ic:'shoot',s:['spring','summer'],w:'4–7 月',d:'從春末延續到整個夏季',src:[7,11]},
+  {t:['斗南鎮'],n:'絲瓜',ic:'loofah',s:['spring','summer','autumn','winter'],w:'3–6 月、9–11 月',d:'一年兩段產季',src:[7]},
+  {t:['斗南鎮'],n:'馬鈴薯',ic:'potato',s:['winter','spring'],w:'11–2 月',d:'斗南種植約 400 公頃',src:[7]},
+  {t:['斗南鎮'],n:'紅冠水雞香米',ic:'bag2',s:'all',w:'四季',d:'斗南在地稻米；水稻一期 1–6 月、二期 7–11 月',src:[7,9]},
+  {t:['斗南鎮'],n:'紅蘿蔔',ic:'carrot',s:'loc',w:'產季未標示',d:'鎮農會推動契作與生產履歷',src:[22]},
+  {t:['大埤鄉'],n:'酸菜・梅乾菜',ic:'pickle',s:'all',w:'四季；農曆 1–3 月最好吃',d:'芥菜醃製而成，全年都吃得到',src:[79,80]},
+  {t:['大埤鄉'],n:'芥菜',ic:'mustard',s:'loc',w:'產季未標示',d:'酸菜、福菜、梅乾菜的原料',src:[79]},
+  {t:['大埤鄉'],n:'稻米',ic:'ear',s:'all',w:'四季',d:'大埤的在地稻米',src:[21]},
+  // ── 平原 ──
+  {t:['西螺鎮'],n:'黑豆醬油',ic:'soy',s:'all',w:'四季',d:'傳統釀造、日曬的西螺代表風味',src:[5,38,40]},
+  {t:['西螺鎮'],n:'醬油延伸醬料',ic:'sauce',s:'all',w:'四季',d:'西螺大同醬油開發的壽喜燒醬等',src:[10]},
+  {t:['西螺鎮'],n:'西螺米',ic:'bag',s:'all',w:'四季',d:'西螺鎮農會「獻納香米」、「清健米」等在地米品',src:[8,39]},
+  {t:['西螺鎮'],n:'金針菇',ic:'enoki',s:['summer'],w:'5 月盛產',d:'西螺鎮的菇類作物',src:[6]},
+  {t:['西螺鎮','二崙鄉','崙背鄉'],n:'西瓜',ic:'watermelon',s:['summer'],w:'5 月盛產',d:'二崙的西瓜種植面積居全縣之冠',src:[5,6,21,81]},
+  {t:['西螺鎮'],n:'西螺米麻糬',ic:'mochi',s:'loc',w:'產季未標示',d:'延平老街的在地點心',src:[41]},
+  {t:['二崙鄉'],n:'香瓜',ic:'mmelon',s:['summer','autumn'],w:'6–8 月盛產',d:'縣農會「一鄉一特產」的二崙代表農產',src:[22,72]},
+  {t:['二崙鄉','崙背鄉'],n:'濁水溪米',ic:'ear',s:'all',w:'四季',d:'二崙、崙背具特色的稻米產業',src:[5]},
+  {t:['崙背鄉'],n:'洋香瓜',ic:'melon',s:['winter','spring','summer'],w:'11 月下旬至翌年 2 月、4 月下旬至 6 月上旬',d:'崙背的溫室洋香瓜',src:[31,74]},
+  {t:['崙背鄉'],n:'鮮乳',ic:'milk',s:'all',w:'四季',d:'來自崙背的酪農產業',src:[5,32]},
+  {t:['崙背鄉'],n:'錦鯉',ic:'koi',s:'all',exp:1,w:'體驗',d:'崙背的錦鯉產業，可規劃為體驗行程',src:[5]},
+  {t:['元長鄉','土庫鎮','虎尾鎮','北港鎮','褒忠鄉','東勢鄉','麥寮鄉','口湖鄉'],n:'花生',ic:'peanut',s:['summer','autumn','winter'],w:'一期 6–7 月、二期 10–11 月收成',d:'雲林花生產量約占全國 7 成',src:[64,65]},
+  {t:['虎尾鎮'],n:'毛巾',ic:'towel',s:'all',w:'四季',d:'埒內毛巾產業聚落，也有蛋糕毛巾',src:[33,34]},
+  {t:['虎尾鎮'],n:'地瓜糕點',ic:'cake',s:'loc',w:'產季未標示',d:'虎尾虎珍堂的伴手禮',src:[59]},
+  {t:['褒忠鄉'],n:'蘆筍',ic:'asparagus',s:['spring'],w:'3–4 月生產旺季',d:'縣農會「一鄉一特產」列褒忠蘆筍',src:[22,70]},
+  {t:['元長鄉'],n:'牛蒡',ic:'burdock',s:['spring'],w:'3–4 月產季',d:'雲林縣的地方特色作物之一',src:[21,58,71]},
+  {t:['元長鄉'],n:'花生醬・炒花生',ic:'pbutter',s:'all',w:'四季',d:'元長的花生加工品',src:[21]},
+  {t:['北港鎮'],n:'北港麻油',ic:'sesame',s:'all',w:'四季',d:'北港代表產業；另有花生油、苦茶油、芝麻醬',src:[27,30,21]},
+  {t:['北港鎮'],n:'花生酥・花生糖',ic:'candy',s:'all',w:'四季',d:'朝天宮周邊老店的伴手禮',src:[28,21]},
+  {t:['北港鎮'],n:'傳統大餅',ic:'bigcake',s:'loc',w:'產季未標示',d:'狀元餅等北港糕餅',src:[27,28]},
+  {t:['水林鄉'],n:'地瓜',ic:'sweetpotato',s:['winter','spring'],w:'12 月至翌年 3 月',d:'以台農 57 號黃金地瓜為主',src:[51,68]},
+  {t:['水林鄉'],n:'地瓜加工品・禮盒',ic:'giftbox',s:'loc',w:'產季未標示',d:'水林的精品地瓜禮盒等',src:[50]},
+  // ── 海線 ──
+  {t:['麥寮鄉'],n:'榨菜',ic:'zhacai',s:['winter'],w:'冬季裡作採收',d:'麥寮鄉農會推廣五峰種榨菜',src:[75,76]},
+  {t:['麥寮鄉','臺西鄉','口湖鄉'],n:'文蛤',ic:'clam',s:['spring','summer','autumn'],w:'全年生產，4–9 月盛產',d:'雲林文蛤產量約占全台 59%',src:[61]},
+  {t:['麥寮鄉','臺西鄉','四湖鄉','口湖鄉'],n:'虱目魚',ic:'milkfish',s:['summer','autumn','winter'],w:'全年生產，主要收成 4 月中至 12 月',d:'雲林沿海四鄉都有養殖',src:[21,63]},
+  {t:['臺西鄉','四湖鄉'],n:'牡蠣',ic:'oyster',s:['spring','summer','autumn'],w:'全年皆產，4–10 月為雲林盛產期',d:'臺西是台灣最主要的蚵苗產地',src:[53,62]},
+  {t:['麥寮鄉','四湖鄉','口湖鄉'],n:'鰻魚',ic:'eel',s:'loc',w:'產季未標示',d:'沿海鄉鎮的養殖魚種',src:[21]},
+  {t:['臺西鄉'],n:'醃文蛤・虱目魚片',ic:'preserve',s:'loc',w:'產季未標示',d:'臺西鄉農會田媽媽的海味加工品，另有醬漬冬瓜',src:[52]},
+  {t:['四湖鄉'],n:'烏魚',ic:'mullet',s:['winter'],w:'冬至前後收成',d:'四湖以養殖烏魚為主',src:[24,66]},
+  {t:['四湖鄉'],n:'金瓜',ic:'pumpkin',s:['spring','summer','autumn','winter'],w:'盛產期 3–11 月',d:'金瓜即南瓜，雲林是主要產區之一',src:[21,77]},
+  {t:['口湖鄉'],n:'烏魚子',ic:'roe',s:['winter'],w:'冬季曬製',d:'口湖以加工烏魚子聞名',src:[24,55,67]},
+  {t:['口湖鄉'],n:'馬蹄蛤',ic:'hclam',s:'loc',w:'產季未標示',d:'又稱紅樹蜆',src:[56]},
+  {t:['口湖鄉'],n:'鰻魚粽・烏魚子干貝粽',ic:'zongzi',s:'loc',w:'產季未標示',d:'口湖的海味粽',src:[57]}
 ];
 
-// ===== 每季選物路線（起點：高鐵雲林站所在的虎尾）=====
-const ROUTES={spring:['虎尾鎮','斗南鎮','古坑鄉'],summer:['虎尾鎮','西螺鎮','二崙鄉','崙背鄉'],autumn:['虎尾鎮','斗南鎮','古坑鄉'],winter:['虎尾鎮','斗南鎮','古坑鄉']};
-const SHORT={'西螺鎮':'西螺','二崙鄉':'二崙','崙背鄉':'崙背','虎尾鎮':'虎尾','斗南鎮':'斗南','古坑鄉':'古坑','斗六市':'斗六'};
-// 地圖標籤位移（避開站點圓圈）：[dx, dy, 對齊]
-const LPOS={'崙背鄉':[-16,5,'end'],'二崙鄉':[0,-18,'middle'],'西螺鎮':[16,5,'start'],'虎尾鎮':[-16,5,'end'],'斗南鎮':[16,5,'start'],'古坑鄉':[16,5,'start'],'斗六市':[14,-10,'start']};
+// ===== 每季三條選物路線（山線、平原、海線；示意），起點皆為高鐵雲林站所在的虎尾 =====
+// 每個站點（起點除外）都至少有一項該季當令品項
+const ROUTES={
+  spring:{mountain:['虎尾鎮','莿桐鄉','斗南鎮','古坑鄉'],plain:['虎尾鎮','崙背鄉','褒忠鄉','元長鄉','水林鄉'],coast:['虎尾鎮','麥寮鄉','臺西鄉','四湖鄉']},
+  summer:{mountain:['虎尾鎮','斗南鎮','古坑鄉'],plain:['虎尾鎮','西螺鎮','二崙鄉','崙背鄉'],coast:['虎尾鎮','臺西鄉','四湖鄉','口湖鄉']},
+  autumn:{mountain:['虎尾鎮','斗南鎮','斗六市','古坑鄉'],plain:['虎尾鎮','土庫鎮','元長鄉','北港鎮'],coast:['虎尾鎮','麥寮鄉','臺西鄉','口湖鄉']},
+  winter:{mountain:['虎尾鎮','斗南鎮','古坑鄉'],plain:['虎尾鎮','崙背鄉','東勢鄉','水林鄉'],coast:['虎尾鎮','麥寮鄉','四湖鄉','口湖鄉']}
+};
 
-// ===== 資料來源 =====
+// ===== 資料來源：1–20 沿用 v1.2；21 為團隊彙整文件；22–60 為該文件所列來源；61 起為產季查證來源 =====
 const REFS=[
   ['雲林良品（認證資訊）','https://www.yunlingoodsys.org.tw/'],
   ['雲林良品電商平台','https://www.yunlingoods.com.tw/'],
@@ -361,7 +459,70 @@ const REFS=[
   ['Beauty321（2018）〈誠品生活南西亮點新品牌「神農生活X食習」〉','https://www.beauty321.com/post/19650'],
   ['食力 foodNEXT（2023）臺中市農業局 × 神農生活','https://www.foodnext.net/life/recipes/dessert/paper/5739883052'],
   ['デイリースポーツ（2021）日本首店預告；るるぶ＆more（2021）大阪開幕報導','https://www.daily.co.jp/leisure/kansai/2021/03/30/0014197098.shtml','https://rurubu.jp/andmore/article/13563'],
-  ['台灣好報（2026）〈YCDC《RE-雲林》特展盛大開展〉','https://n.yam.com/Article/20260409728887']
+  ['台灣好報（2026）〈YCDC《RE-雲林》特展盛大開展〉','https://n.yam.com/Article/20260409728887'],
+  // 21：團隊彙整文件；22–60：該文件第五節所列來源（其第 23 筆與本站第 13 號相同，不重複列出）
+  ['雲林日常團隊〈雲林縣各鄉鎮市特產彙整〉（2026.11.30，團隊內部整理；本站第 22–60 號即該文件所列來源）'],
+  ['農業知識入口網／豐年雜誌：〈打造品牌．架構行銷網─專訪雲林縣農會總幹事林啟滄〉（2009）','https://kmweb.moa.gov.tw/redirect_files.php?id=161899'],
+  ['農業知識入口網／豐年雜誌：〈徜徉桃花源‧打造休閒農業〉，雲林縣政府農業處（2009）','https://kmweb.moa.gov.tw/redirect_files.php?id=161854'],
+  ['農業知識入口網／豐年雜誌：〈兩湖烏魚季開鑼〉','https://kmweb.moa.gov.tw/redirect_files.php?id=160795'],
+  ['聯合新聞網：〈雲林莿桐蒜頭夠嗆辣宵小覬覦 今公所、警方聯手護蒜〉（2026）','https://udn.com/news/story/7326/9390011'],
+  ['農業知識入口網／豐年雜誌：莿桐鄉楊桃、蒜頭、刺桐米報導','https://kmweb.moa.gov.tw/redirect_files.php?id=160429'],
+  ['食尚玩家：〈朝天宮拜月老求姻緣 北港老街鴨肉飯飄香〉（北港麻油、日興堂大餅）','https://supertaste.tvbs.com.tw/travel/306878'],
+  ['食尚玩家：北港朝天宮周邊老店美食與伴手禮（花生酥、大餅）','https://supertaste.tvbs.com.tw/pack/341249'],
+  ['農業知識入口網／豐年雜誌：〈花生之都‧重振古繁華─專訪北港鎮農會總幹事林翠香〉','https://kmweb.moa.gov.tw/redirect_files.php?id=161789'],
+  ['NOWnews：雲林縣北港糕餅麻油產業發展計畫、北港國際糕餅麻油節（2017）','https://www.nownews.com/news/2624834'],
+  ['微笑台灣（天下雜誌）：〈崙背溫室洋香瓜〉','https://smiletaiwan.cw.com.tw/article/1000'],
+  ['1111 人力銀行媒體中心：〈共創崙背地方新亮點！臺灣首屆「牛奶運動會」〉（2025）','https://www.1111.com.tw/news/162930/amp/'],
+  ['微笑台灣（天下雜誌）：〈虎尾埒內 毛巾蛋糕的故鄉〉','https://smiletaiwan.cw.com.tw/article/1021'],
+  ['ETtoday：〈老毛巾的新生命！虎尾故事館揭牌〉（2026）','https://www.ettoday.net/news/20260627/3191091.htm'],
+  ['微笑台灣（天下雜誌）：〈雲林元長，旱地黑金落花生〉','https://smiletaiwan.cw.com.tw/article/451'],
+  ['農業部食農教育資訊整合平台：雲林縣元長鄉農會「Happy Peanut 就醬玩」黑金剛花生食農教育計畫','https://fae.moa.gov.tw/files/topics/4824/A02_1.pdf'],
+  ['工商時報：〈雲林花生452公頃泡水 慘變「豆芽菜」〉（2026）','https://www.ctee.com.tw/news/20260616701751-431401'],
+  ['工商時報：西螺醬油與黑豆專欄（2021）','https://www.ctee.com.tw/news/20211219700197-430903'],
+  ['天下雜誌：西螺鎮簡介（稻米之鄉、網室蔬菜專業區、清健米）','https://www.cw.com.tw/article/5116455'],
+  ['NOWnews：西螺鎮農會黑豆系列新品（黑豆醬油、黑豆漿）（2019）','https://www.nownews.com/?p=3635374'],
+  ['今周刊：西螺延平老街商圈（西螺米麻糬、醬油王國）（2024）','https://www.businesstoday.com.tw/article/category/183031/post/202412060044/'],
+  ['微笑台灣（天下雜誌）：〈雲林大埤 全台酸菜產量第一〉','https://smiletaiwan.cw.com.tw/article/1970'],
+  ['微笑台灣（天下雜誌）：〈酸菜故鄉、稻草王國都在這！雲林大埤〉','https://smiletaiwan.cw.com.tw/article/5144'],
+  ['天下雜誌：〈探尋古坑咖啡〉','https://www.cw.com.tw/article/5011200'],
+  ['蕃薯藤旅遊：古坑華山「華山小吃」（苦茶油、筍乾、蜂蜜、柑橘果醬）','https://travel.yam.com/article/139648'],
+  ['旺得富（中國時報）：林內「水舞休閒農業區」揭牌（木瓜、鳳梨、芋頭）（2026）','https://wantrich.chinatimes.com/news/20260125900048-420501'],
+  ['自由時報：雲林林內木瓜節「紅透台灣」木瓜','https://news.ltn.com.tw/news/life/breakingnews/5564005'],
+  ['聯合新聞網：〈專家認證 今年全台最好的文旦只有這裡有〉（斗六文旦）（2025）','https://udn.com/news/story/7326/8993377'],
+  ['農業知識入口網／豐年雜誌：斗六市農會「斗農」文旦報導','https://kmweb.moa.gov.tw/redirect_files.php?id=161545'],
+  ['聯合新聞網：〈水林公所讓便宜地瓜變時尚〉（2026）','https://udn.com/news/story/7326/9282987'],
+  ['食力 foodNEXT：水林鄉黃金地瓜與瓊埔合作農場','https://www.foodnext.net/issue/paper/5739790158'],
+  ['農業知識入口網／豐年雜誌：台西鄉田媽媽海味屋（醃文蛤、虱目魚片、醬漬冬瓜）','https://kmweb.moa.gov.tw/redirect_files.php?id=170310'],
+  ['微笑台灣（天下雜誌）：台灣蚵仔產業鏈（台西為主要蚵苗產地）','https://smiletaiwan.cw.com.tw/article/7370'],
+  ['國立臺灣海洋大學 臺灣海洋教育中心：雲林沿海鄉鎮養殖漁業教案','https://tmec.ntou.edu.tw/var/file/16/1016/img/948/746023780.pdf'],
+  ['元氣網（聯合報）：〈來口湖有口福 烏魚子不加酒烤最好吃〉','https://health.udn.com/health/story/10429/1457580'],
+  ['食尚玩家：口湖馬蹄蛤（紅樹蜆）報導','https://supertaste.tvbs.com.tw/travel/310956'],
+  ['自由時報：口湖鰻魚粽、烏魚子干貝粽','https://news.ltn.com.tw/news/life/breakingnews/4692617'],
+  ['115年各直轄市、縣（市）地方特色作物品項一覽表（農糧署核定，新北市林口區公所轉載）','https://www.linkou.ntpc.gov.tw/userfiles/9530329/files/115年各直轄市縣市地方特色作物品項一覽表-林口.pdf'],
+  ['GoFun 旅遊：2026 雲林伴手禮推薦（虎珍堂、斗六麥芽酥、口湖烏魚子）','https://gofunit.com/%E9%9B%B2%E6%9E%97%E4%BC%B4%E6%89%8B%E7%A6%AE/'],
+  ['公視新聞網：林內木瓜種植面積與產量報導','https://news.pts.org.tw/article/595840'],
+  // 61 起：v1.3 產季查證來源
+  ['農業部水產試驗所：國產農漁畜產品教材（文蛤），2024.9','https://fae.moa.gov.tw/redirect_files.php?id=18020'],
+  ['農業部水產試驗所：國產農漁畜產品教材（牡蠣），2024.9','https://fae.moa.gov.tw/files/topics/5020/A02_1.pdf'],
+  ['食力 foodNEXT：虱目魚產季與營養介紹','https://www.foodnext.net/life/education/paper/5616389769'],
+  ['自由時報：農業部說明國內花生一年二作的收成期','https://news.ltn.com.tw/news/Changhua/breakingnews/5419565'],
+  ['聯合新聞網〈雲林進入花生採收季！縣府規畫「土豆路」 封路72公里作為曝曬場〉','https://udn.com/news/story/7326/9137823'],
+  ['公視新聞網〈二十四節氣冬至 飼養烏魚收成季節〉','https://news.pts.org.tw/article/286506'],
+  ['農業部農村發展及水土保持署：112 年農村食農教育方案〈海！來吃烏魚子〉（雲林口湖）','https://fae.moa.gov.tw/files/TeachingPlan/912/A01_1.pdf'],
+  ['衛生福利部（轉載）〈農業部推薦國產食材之簡介及購買等相關資料彙整表〉（甘藷產季）','https://www.mohw.gov.tw/dl-88734-2c6446c4-0556-4e5d-81c2-79fd14714166.html'],
+  ['聯合新聞網：斗六果農於白露前後採收文旦','https://udn.com/news/story/6656/9715937'],
+  ['食力 foodNEXT：台南區農業改良場建議把握 3 至 4 月蘆筍產季','https://www.foodnext.net/science/knowledge/paper/5470934384'],
+  ['TVBS 健康2.0〈天然保健食品「牛蒡」盛產！…挑選保存有訣竅〉（2022）','https://health.tvbs.com.tw/nutrition/332198'],
+  ['農業知識入口網／鄉間小路（1990）：二崙鄉香瓜報導','https://kmweb.moa.gov.tw/redirect_files.php?id=155877'],
+  ['農業知識入口網／豐年雜誌（2007）〈來去二崙鄉品嚐香瓜好口味〉','https://kmweb.moa.gov.tw/redirect_files.php?id=160501'],
+  ['農業部食農教育資訊整合平台：國產農產品教材（洋香瓜）','https://fae.moa.gov.tw/redirect_files.php?id=40384'],
+  ['食力 foodNEXT：桃園區農業改良場育成芥菜「桃園3號圓頭仔」（榨菜原料，曾於雲林麥寮試作）','https://www.foodnext.net/science/technology/paper/6851073442'],
+  ['農業知識入口網：麥寮鄉農會榨菜體驗活動報導','https://kmweb.moa.gov.tw/redirect_files.php?id=170204'],
+  ['農業部食農教育資訊整合平台：國產農產品教材（南瓜）','https://fae.moa.gov.tw/redirect_files.php?id=17972'],
+  ['農業部食農教育資訊整合平台：國產農產品教材（番木瓜）','https://fae.moa.gov.tw/redirect_files.php?id=40366'],
+  ['微笑台灣（天下雜誌）〈芥菜如何成為福菜、梅乾菜？前往「酸菜故鄉」雲林大埤…〉','https://smiletaiwan.cw.com.tw/article/9055'],
+  ['農業知識入口網／鄉間小路（1991）：大埤鄉酸菜報導','https://kmweb.moa.gov.tw/redirect_files.php?id=155960'],
+  ['聯合新聞網：雲林二崙西瓜、南瓜豪雨災情現勘（2026）','https://udn.com/news/story/7326/9441066']
 ];
 
 // ===== 地圖資料（內政部鄉鎮市區界線，經 taiwan-atlas 整理後投影為 640×470）=====
@@ -426,15 +587,53 @@ const ICON={
   potato:()=>gnd(19)+`<path d="M12 37c0-10 8-16 20-16s20 4 20 14-8 18-20 18-20-6-20-16z" fill="#cba26c"/><path d="M52 35c0 10-8 18-20 18-9 0-16-4-19-10 6 4 12 5 18 5 12 0 19-7 21-13z" fill="#ad8350"/><g fill="#8a6438"><circle cx="24" cy="31" r="1.4"/><circle cx="37" cy="29" r="1.4"/><circle cx="31" cy="40" r="1.4"/><circle cx="43" cy="39" r="1.4"/></g><path d="M17 31c2-4 6-6 11-7" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/>`,
   coffee:()=>gnd(19)+`<ellipse cx="24" cy="39" rx="10" ry="13" fill="#6b3f22" transform="rotate(-25 24 39)"/><path d="M20 29c6 5 6 15 8 21" stroke="#3f2413" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="41" cy="41" rx="9.5" ry="12.5" fill="#7d4c29" transform="rotate(22 41 41)"/><path d="M45 31c-5 5-6 14-8 20" stroke="#3f2413" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="45" cy="17" r="7" fill="#c0392b"/><path d="M41 14a5 5 0 0 1 4-3" stroke="#fff" stroke-opacity=".6" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M45 10c3-5 9-5 11-3-3 3-7 4-11 3z" fill="#4f8a3a"/>`,
   bloom:()=>gnd(16)+`<path d="M12 56C22 44 34 34 52 26" stroke="#5f7f33" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="46" rx="9" ry="4" fill="#4f8a3a" transform="rotate(-30 30 46)"/><ellipse cx="45" cy="36" rx="8" ry="3.6" fill="#4f8a3a" transform="rotate(20 45 36)"/>`+[[24,26,8],[42,18,7]].map(([x,y,r])=>[0,72,144,216,288].map((a)=>`<ellipse cx="${x}" cy="${y-r*.55}" rx="${r*.32}" ry="${r*.6}" fill="#fbfaf5" stroke="#d2d6c8" stroke-width=".8" transform="rotate(${a} ${x} ${y})"/>`).join('')+`<circle cx="${x}" cy="${y}" r="${r*.24}" fill="#efcf6a"/>`).join(''),
-  orange:()=>gnd(19)+`<circle cx="32" cy="36" r="20" fill="#ef8a1f"/><path d="M32 16a20 20 0 0 1 0 40a12 20 0 0 0 0-40z" fill="#d2700f"/><path d="M18 29a15 15 0 0 1 9-9" stroke="#ffd08a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M32 16v-5" stroke="#6b4b16" stroke-width="2.4" stroke-linecap="round"/><path d="M33 12c4-6 11-6 14-4-4 4-9 5-14 4z" fill="#3f7a35"/>`
+  orange:()=>gnd(19)+`<circle cx="32" cy="36" r="20" fill="#ef8a1f"/><path d="M32 16a20 20 0 0 1 0 40a12 20 0 0 0 0-40z" fill="#d2700f"/><path d="M18 29a15 15 0 0 1 9-9" stroke="#ffd08a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M32 16v-5" stroke="#6b4b16" stroke-width="2.4" stroke-linecap="round"/><path d="M33 12c4-6 11-6 14-4-4 4-9 5-14 4z" fill="#3f7a35"/>`,
+  // ── v1.3 新增插圖 ──
+  pomelo:()=>gnd(18)+`<path d="M32 9c6 0 9 4 10 9 8 4 12 11 12 20 0 11-10 19-22 19S10 49 10 38c0-9 4-16 12-20 1-5 4-9 10-9z" fill="#d3dc6e"/><path d="M42 18c8 4 12 11 12 20 0 11-10 19-22 19 7-3 12-10 12-19 0-9-1-15-2-20z" fill="#aebc49"/><path d="M32 9V4" stroke="#6b4b16" stroke-width="2.4" stroke-linecap="round"/><path d="M33 6c4-5 11-5 14-3-4 4-9 5-14 3z" fill="#4f8a3a"/><path d="M17 30c2-5 5-8 9-10" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+  candy:()=>gnd(19)+`<path d="M11 27l21-9 21 9-21 9z" fill="#ecc27a"/><path d="M11 27v13l21 9V36z" fill="#d49a45"/><path d="M53 27v13l-21 9V36z" fill="#b97f2e"/>`+[[22,27],[30,23],[38,27],[31,31],[43,25],[25,23]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2.6" ry="1.6" fill="#9a6424"/>`).join('')+[[17,38],[24,42],[40,43],[47,38]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2" ry="1.4" fill="#8a5a20" opacity=".7"/>`).join(''),
+  papaya:()=>gnd(17)+`<path d="M32 8c9 0 16 10 17 24 1 14-7 24-17 24S14 46 15 32 23 8 32 8z" fill="#f08a2c"/><path d="M32 12c7 0 12 9 13 20 1 11-5 20-13 20s-14-9-13-20 6-20 13-20z" fill="#ea5a32"/><ellipse cx="32" cy="34" rx="6" ry="11" fill="#c23f22"/>`+[[30,28],[34,30],[30,34],[34,37],[31,40],[33,25]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#1d1612"/>`).join('')+`<path d="M22 20c2-4 5-7 8-8" stroke="#ffd09a" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  taro:()=>gnd(18)+`<path d="M14 36c0-12 8-20 18-20s18 8 18 20-8 18-18 18-18-6-18-18z" fill="#8a6a50"/><path d="M50 36c0 12-8 18-18 18 8-3 12-10 12-18s-3-16-8-20c8 2 14 10 14 20z" fill="#6c513c"/><path d="M16 32c10 3 22 3 32 0M15 41c11 3 23 3 34 0" stroke="#5a4231" stroke-width="1.6" fill="none"/><ellipse cx="32" cy="17" rx="8" ry="3" fill="#d9c8e6"/><g fill="#8c5fa8"><circle cx="29" cy="17" r="1"/><circle cx="33" cy="16.5" r="1"/><circle cx="35.5" cy="18" r="1"/></g><path d="M32 14c-1-4 0-7 3-9" stroke="#5f8a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+  garlic:()=>gnd(16)+`<path d="M32 10c3 6 8 9 14 13 6 5 8 13 4 20-3 6-10 10-18 10s-15-4-18-10c-4-7-2-15 4-20 6-4 11-7 14-13z" fill="#f5f0e6" stroke="#d6ccbb" stroke-width="1.2"/><path d="M32 10c3 6 8 9 14 13 6 5 8 13 4 20-3 6-10 10-18 10 6-3 10-10 10-18 0-10-5-17-10-25z" fill="#ddd3c2"/><path d="M32 12c-4 8-8 16-8 26 0 6 3 12 8 15M32 12c4 8 8 16 8 26 0 6-3 12-8 15" stroke="#cfc2ad" stroke-width="1.6" fill="none"/><path d="M22 42c3 4 6 7 10 9" stroke="#b58bb0" stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M27 52l-2 4M32 53v4M37 52l2 4" stroke="#b9a98f" stroke-width="1.6" stroke-linecap="round"/><path d="M30 6l2 5 2-5" stroke="#9a8f7c" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M20 28c1-3 3-5 5-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  starfruit:()=>gnd(18)+`<path d="M32 11L37.9 24.9L52.9 26.2L41.5 36.1L44.9 50.8L32 43L19.1 50.8L22.5 36.1L11.1 26.2L26.1 24.9Z" fill="#e8c33c" stroke="#c99f22" stroke-width="3" stroke-linejoin="round"/><path d="M32 22L34.9 29L42.5 29.6L36.8 34.5L38.5 41.9L32 38L25.5 41.9L27.2 34.5L21.5 29.6L29.1 29Z" fill="#f6e07c"/><circle cx="32" cy="33" r="2" fill="#c99f22"/>`,
+  carrot:()=>gnd(14)+`<path d="M24 20c4-3 12-3 16 0 2 2 1 8-2 15l-6 19-6-19c-3-7-4-13-2-15z" fill="#ec7a22"/><path d="M40 20c2 2 1 8-2 15l-6 19c1-8 3-16 4-22 1-5 2-9 4-12z" fill="#cc5f12"/><path d="M27 28h5M29 36h4M30 44h3" stroke="#b3500e" stroke-width="1.6" stroke-linecap="round"/><path d="M32 19c-2-6-6-10-11-12M32 19c0-6 1-11 4-15M32 19c3-5 8-8 13-9" stroke="#4f8a3a" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  mustard:()=>gnd(18)+`<path d="M32 56c-10 0-18-8-18-20 0-10 6-22 12-28 3 6 4 14 6 22 2-8 3-16 6-22 6 6 12 18 12 28 0 12-8 20-18 20z" fill="#5d9a3c"/><path d="M32 56c10 0 18-8 18-20 0-10-6-22-12-28-1 10-2 26-6 48z" fill="#467a2c"/><path d="M32 56V30M32 44l-9-8M32 40l8-9M32 50l-10-6M32 48l11-6" stroke="#b9dc8e" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M26 56h12" stroke="#e6e9c8" stroke-width="5" stroke-linecap="round"/>`,
+  pickle:()=>jar('#c2a23a','#9c8224','#f6ead0','#6b5d12'),
+  honey:()=>jar('#d9641e','#ad4a12','#fff1dc','#8a3a0a'),
+  preserve:()=>jar('#7f8f76','#63725c','#eef3dc','#3e5a6b'),
+  pbutter:()=>jar('#b5793a','#8f5c27','#f6ead0','#6b4b16'),
+  sesame:()=>bottle('#8a4a14','#64330b','#f3e3c3','#c23b2a','#8a2a1d'),
+  mochi:()=>gnd(20)+`<ellipse cx="32" cy="50" rx="24" ry="6" fill="#c9b79a"/><ellipse cx="32" cy="48.5" rx="21" ry="4.5" fill="#efe6d2"/><circle cx="22" cy="40" r="9" fill="#fbfaf6" stroke="#d9d2c3" stroke-width="1.2"/><circle cx="42" cy="40" r="9" fill="#fbfaf6" stroke="#d9d2c3" stroke-width="1.2"/><circle cx="32" cy="31" r="9" fill="#fff" stroke="#d9d2c3" stroke-width="1.2"/><path d="M27 27a6 6 0 0 1 5-3M17 36a6 6 0 0 1 5-3M37 36a6 6 0 0 1 5-3" stroke="#e6dfd2" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  mmelon:()=>gnd(17)+`<path d="M32 12c9 0 14 6 16 13 5 4 7 10 7 16 0 10-10 16-23 16S9 51 9 41c0-6 2-12 7-16 2-7 7-13 16-13z" fill="#eaf0c0" stroke="#c3cc8a" stroke-width="1.2"/><path d="M48 25c5 4 7 10 7 16 0 10-10 16-23 16 9-3 15-9 15-17 0-6-1-11 1-15z" fill="#cfd89a"/><path d="M20 26c-3 8-3 18 1 26M32 12v44M44 26c3 8 3 18-1 26" stroke="#d7df9f" stroke-width="1.4" fill="none"/><path d="M32 12V7" stroke="#6b8a3a" stroke-width="2.6" stroke-linecap="round"/><path d="M17 33c1-4 3-7 6-9" stroke="#fff" stroke-opacity=".8" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
+  cake:()=>gnd(19)+`<path d="M10 38c0-9 9-15 22-15s22 6 22 15-9 15-22 15-22-6-22-15z" fill="#c98a3c"/><path d="M54 38c0 9-9 15-22 15 9-3 14-8 14-15s-4-12-10-15c10 2 18 7 18 15z" fill="#a86c26"/><path d="M14 34c6-6 18-9 30-5" stroke="#e6b06a" stroke-width="2.4" fill="none" stroke-linecap="round"/><g fill="#3a2416"><circle cx="26" cy="38" r="1"/><circle cx="31" cy="36" r="1"/><circle cx="36" cy="39" r="1"/><circle cx="41" cy="37" r="1"/></g><path d="M18 44c4 2 9 3 14 3" stroke="#8a5420" stroke-width="1.4" fill="none" stroke-linecap="round"/>`,
+  towel:()=>gnd(21)+`<rect x="11" y="38" width="42" height="13" rx="4" fill="#7fb2d3"/><rect x="11" y="38" width="42" height="4" rx="2" fill="#a6cbe3"/><rect x="14" y="25" width="36" height="13" rx="4" fill="#f2c6d3"/><rect x="14" y="25" width="36" height="4" rx="2" fill="#f8dde5"/><rect x="17" y="12" width="30" height="13" rx="4" fill="#f4e7b8"/><rect x="17" y="12" width="30" height="4" rx="2" fill="#fbf3d6"/><path d="M15 46h34M18 33h28M21 20h22" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" stroke-dasharray="2 2"/>`,
+  peanut:()=>gnd(17)+`<g transform="rotate(-28 32 32)"><path d="M32 8c7 0 11 5 11 11 0 4-2 6-2 9s3 5 3 11c0 8-6 14-12 14s-12-6-12-14c0-6 3-8 3-11s-2-5-2-9c0-6 4-11 11-11z" fill="#dcb87e"/><path d="M38 9c3 2 5 6 5 10 0 4-2 6-2 9s3 5 3 11c0 8-6 14-12 14 4-3 7-8 7-14 0-6-3-8-3-11s2-5 2-9c0-4 0-7 0-10z" fill="#bf9757"/><path d="M24 16l16 4M23 24l18 3M24 36l18 3M23 44l16 4M28 12l-2 40M36 12l2 40" stroke="#a8824a" stroke-width="1.1" fill="none" opacity=".7"/><path d="M26 13c-2 2-3 4-3 7" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/></g>`,
+  asparagus:()=>gnd(15)+[[23,-10],[29,-4],[35,3],[41,9]].map(([x,a])=>`<g transform="rotate(${a} 32 54)"><path d="M${x} 54V17" stroke="#5f9a3e" stroke-width="5" stroke-linecap="round"/><path d="M${x-3} 19c1-5 2-8 3-11 1 3 2 6 3 11z" fill="#3f6f27"/><path d="M${x-2} 30l2-2M${x+2} 38l-2-2" stroke="#3f6f27" stroke-width="1.4" stroke-linecap="round"/></g>`).join('')+`<rect x="20" y="40" width="24" height="6" rx="2" fill="#c9473f"/>`,
+  burdock:()=>gnd(20)+`<path d="M12 52L48 14" stroke="#6e5034" stroke-width="7" stroke-linecap="round"/><path d="M13 51L48 14" stroke="#94704a" stroke-width="2.6" stroke-linecap="round"/><path d="M20 54L54 22" stroke="#7a5a3a" stroke-width="6" stroke-linecap="round"/><path d="M18 44l-4-2M26 36l-2-4M34 28l4 1M42 20l-1-4M28 46l3 3M38 36l3 2" stroke="#5b4129" stroke-width="1.4" stroke-linecap="round"/><circle cx="48.5" cy="13.5" r="3.6" fill="#eadfc8" stroke="#6e5034" stroke-width="1.2"/><circle cx="54.3" cy="21.7" r="3.1" fill="#eadfc8" stroke="#7a5a3a" stroke-width="1.2"/>`,
+  bigcake:()=>gnd(22)+`<ellipse cx="32" cy="38" rx="24" ry="13" fill="#c48f3e"/><ellipse cx="32" cy="35" rx="24" ry="12" fill="#e4b468"/><ellipse cx="32" cy="34" rx="20" ry="9" fill="#efc77f"/><circle cx="32" cy="34" r="6" fill="none" stroke="#c23b2a" stroke-width="2"/><path d="M29 34h6M32 31v6" stroke="#c23b2a" stroke-width="1.8" stroke-linecap="round"/><path d="M16 31c3-3 7-5 12-6" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  sweetpotato:()=>gnd(21)+`<g transform="rotate(-12 32 36)"><path d="M8 38c2-9 14-16 27-16 11 0 20 4 20 10 0 9-13 17-28 17-12 0-21-3-19-11z" fill="#b8476a"/><path d="M55 32c0 9-13 17-28 17 11-4 20-10 22-17 1-4 0-7-2-9 5 2 8 5 8 9z" fill="#923552"/><path d="M15 36c4-6 12-10 21-10" stroke="#e48aa6" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M22 44l-2 3M34 46l1 3" stroke="#7a2a44" stroke-width="1.4" stroke-linecap="round"/></g><ellipse cx="53" cy="27" rx="3.6" ry="5.6" fill="#f2c14e" stroke="#923552" stroke-width="1.4" transform="rotate(-38 53 27)"/>`,
+  giftbox:()=>gnd(20)+`<rect x="12" y="26" width="40" height="28" rx="3" fill="#e8d2a4"/><rect x="40" y="26" width="12" height="28" fill="#cfb27c"/><rect x="10" y="20" width="44" height="9" rx="2" fill="#f1e1bd"/><rect x="29" y="20" width="6" height="34" fill="#c9473f"/><path d="M32 20c-6-8-14-8-14-3s8 4 14 3c6 1 14 2 14-3s-8-5-14 3z" fill="#c9473f"/>`,
+  zhacai:()=>gnd(18)+`<path d="M32 18c10 0 18 8 18 18s-8 18-18 18-18-8-18-18 8-18 18-18z" fill="#b5d48a"/><path d="M50 36c0 10-8 18-18 18 6-4 10-10 10-18s-3-14-8-18c9 1 16 8 16 18z" fill="#8fb466"/><g fill="#9cc274"><circle cx="19" cy="32" r="5"/><circle cx="25" cy="47" r="5"/><circle cx="40" cy="48" r="5"/><circle cx="46" cy="30" r="5"/></g><path d="M32 18c-2-6-6-10-11-11M32 18c1-6 4-10 9-12" stroke="#4f8a3a" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M22 26c2-3 5-5 8-6" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  clam:()=>gnd(19)+`<path d="M32 12c10 0 22 10 24 24 1 8-5 16-24 16S7 44 8 36c2-14 14-24 24-24z" fill="#d8bf8e"/><path d="M32 12c10 0 22 10 24 24 1 8-5 16-24 16 12-2 17-8 16-16-1-11-8-20-16-24z" fill="#b99a64"/><path d="M14 34c6-2 12 0 18-4s12-2 18 2M12 42c7-1 13 1 20-3s13-1 20 2" stroke="#7a5a36" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 15c-5 2-9 6-11 11" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  hclam:()=>gnd(18)+`<ellipse cx="32" cy="34" rx="22" ry="18" fill="#5c4b3b"/><path d="M32 16a22 18 0 0 1 0 36a14 18 0 0 0 0-36z" fill="#46382b"/><path d="M14 30a20 14 0 0 1 36 0M12 38a21 14 0 0 0 40 0" stroke="#8a7560" stroke-width="1.8" fill="none"/><path d="M20 22c3-3 7-5 11-5" stroke="#fff" stroke-opacity=".4" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  milkfish:()=>gnd(21)+`<path d="M7 33c9-11 28-14 40-5l10-9-3 14 3 14-10-9c-12 9-31 6-40-5z" fill="#c4d0d6"/><path d="M7 33c9-11 28-14 40-5-12-4-29-3-40 5z" fill="#7d939f"/><path d="M47 28l10-9-3 14z" fill="#9fb1ba"/><path d="M11 36c10 4 23 4 34-2" stroke="#eef3f5" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="14" cy="31.5" r="1.8" fill="#1d262b"/>`,
+  mullet:()=>gnd(21)+`<path d="M7 33c9-11 28-14 40-5l10-9-3 14 3 14-10-9c-12 9-31 6-40-5z" fill="#8d9aa4"/><path d="M7 33c9-11 28-14 40-5-12-4-29-3-40 5z" fill="#4c5a64"/><path d="M14 31c10-3 21-3 31 0M14 35c10 2 21 2 31-1" stroke="#5f6d77" stroke-width="1.4" fill="none"/><path d="M47 28l10-9-3 14z" fill="#6b7882"/><circle cx="14" cy="31.5" r="1.8" fill="#11171b"/>`,
+  eel:()=>gnd(22)+`<path d="M8 46c5-9 13-11 19-6s12 5 17-2 9-11 13-10c3 1 2 6-1 6-2 0-5 4-9 9-5 7-13 11-20 5s-10-5-15 2c-2 3-5 0-4-4z" fill="#4f5d3b"/><path d="M10 47c5-6 11-7 17-3s12 4 17-2" stroke="#c9c095" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="55" cy="30" r="1.4" fill="#111"/>`,
+  oyster:()=>gnd(20)+`<path d="M9 36c2-12 14-22 28-20 11 2 19 10 18 20-1 11-12 18-25 17C17 52 8 46 9 36z" fill="#9b958a"/><path d="M14 36c2-8 10-14 20-13 8 1 14 7 13 14-1 8-9 12-18 11-9 0-15-5-15-12z" fill="#ece6da"/><path d="M20 36c3-5 9-7 15-5 4 1 6 5 5 8" stroke="#c9bfae" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12 30c2-5 6-9 11-11" stroke="#fff" stroke-opacity=".4" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  roe:()=>gnd(21)+`<g transform="rotate(-12 22 37)"><path d="M11 40c0-10 5-20 12-20s11 8 11 18-4 16-12 16-11-6-11-14z" fill="#d9772f"/><path d="M17 28c2-3 4-5 7-5" stroke="#ffd2a1" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="rotate(10 42 37)"><path d="M31 40c0-10 5-20 12-20s11 8 11 18-4 16-12 16-11-6-11-14z" fill="#c4611f"/><path d="M37 28c2-3 4-5 7-5" stroke="#ffd2a1" stroke-width="2" fill="none" stroke-linecap="round"/></g>`,
+  pumpkin:()=>gnd(21)+`<ellipse cx="32" cy="37" rx="23" ry="17" fill="#e9a23b"/><ellipse cx="32" cy="37" rx="12" ry="17" fill="#f2b752"/><path d="M32 20v34M20 22c-5 4-8 9-8 15s3 11 8 15M44 22c5 4 8 9 8 15s-3 11-8 15" stroke="#c98322" stroke-width="2" fill="none"/><path d="M32 21c0-5 1-8 4-11" stroke="#4f7a2e" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M36 12c4-3 9-2 11 1-4 2-8 2-11-1z" fill="#5f9a3e"/><path d="M15 32c1-4 3-7 6-9" stroke="#ffe0a3" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
+  zongzi:()=>gnd(19)+`<path d="M32 10L54 50H10z" fill="#5f9a3e"/><path d="M32 10L54 50H36z" fill="#467a2c"/><path d="M32 10l-8 40M32 10l8 40" stroke="#86bf5f" stroke-width="1.6" fill="none"/><path d="M14 40c12 3 24 3 36 0M18 32c9 2 19 2 28 0" stroke="#d9b25d" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
 };
 const iconSVG=(k)=>`<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">${ICON[k]()}</svg>`;
 
-// ===== 狀態判斷：當令／四季／體驗／非當令 =====
-const inSeason=(it,s)=>it.s!=='all'&&it.s.includes(s);
-const status=(it,s)=>it.exp?(it.s==='all'||inSeason(it,s)?'exp':'no'):it.s==='all'?'all':inSeason(it,s)?'on':'no';
-const RANK={on:0,all:1,exp:2,no:3};
-const BADGE={on:'當令',all:'四季',exp:'體驗',no:'非當令'};
+// ===== 狀態判斷：當令／四季／體驗／在地特產／非當令 =====
+// v1.3 新增「在地特產」（loc）：彙整資料未標示產季的品項，不判斷當令與否
+const inSeason=(it,s)=>Array.isArray(it.s)&&it.s.includes(s);
+const status=(it,s)=>it.s==='loc'?'loc':it.exp?(it.s==='all'||inSeason(it,s)?'exp':'no'):it.s==='all'?'all':inSeason(it,s)?'on':'no';
+const RANK={on:0,all:1,exp:2,loc:3,no:4};
+const BADGE={on:'當令',all:'四季',exp:'體驗',loc:'在地特產',no:'非當令'};
+const zoneOf=(it)=>BYNAME[it.t[0]].z;
+// 品項產地簡寫：兩地以內全列，三地以上寫「某地等 N 地」
+const where=(it)=>it.t.length<=2?it.t.map(SN).join('、'):`${SN(it.t[0])}等 ${it.t.length} 地`;
 
 // ===== 今天日期（台灣時間）→ 對應季節 =====
 const tpe=(o)=>Number(new Intl.DateTimeFormat('en-US',Object.assign({timeZone:'Asia/Taipei'},o)).format(new Date()));
@@ -452,11 +651,15 @@ addEventListener('hashchange',()=>{const h=fromHash();if(h&&h!==cur)setSeason(h)
 function renderHero(s){
   const S=SEASONS[s];
   const hot=ITEMS.filter((it)=>!it.exp&&inSeason(it,s));
-  const regs=[...new Set(hot.map((it)=>R(it.r).short))];
+  const towns=new Set(hot.flatMap((it)=>it.t));
+  // 首屏最多 6 項，依山線、平原、海線輪流挑選；其餘以「本季共 N 項當令」連到選物區
+  const q=ZONES.map((z)=>hot.filter((it)=>zoneOf(it)===z.id));
+  const pick=[];
+  for(let i=0;i<hot.length&&pick.length<6;i++)q.forEach((a)=>{if(a[i]&&pick.length<6)pick.push(a[i])});
   $('#sn').textContent=S.n;
   $('#meta').textContent=S.range;
-  $('#lede').textContent=`${S.n}季，到${regs.join('、')}找當令好物。`;
-  $('#chips').innerHTML=hot.map((it)=>`<li><b>${R(it.r).short}</b>｜${esc(it.n)}</li>`).join('');
+  $('#lede').textContent=`${S.n}季，到 ${towns.size} 個鄉鎮找當令好物。`;
+  $('#chips').innerHTML=pick.map((it)=>`<li><b>${where(it)}</b>｜${esc(it.n)}</li>`).join('')+(hot.length>pick.length?`<li><a href="#picks">本季共 ${hot.length} 項當令 →</a></li>`:'');
   $('#today').textContent=`今天是 ${MON} 月 ${DAY} 日，依節氣約屬${SEASONS[NOW].n}季`+(s!==NOW?`；目前瀏覽${S.n}季。`:'，網站已自動切換。');
   renderProduce(s);
 }
@@ -472,61 +675,87 @@ function renderProduce(s){
   $('#produce').innerHTML=`<ellipse cx="920" cy="541" rx="196" ry="13" fill="#000" opacity=".16"/><rect x="758" y="456" width="324" height="82" rx="6" fill="#a8794a"/><rect x="1040" y="456" width="42" height="82" fill="#8f6339"/><rect x="758" y="456" width="324" height="11" rx="4" fill="#c99a66"/><g fill="#8b5f36"><rect x="758" y="489" width="324" height="4"/><rect x="758" y="513" width="324" height="4"/></g><rect x="866" y="477" width="110" height="36" rx="4" fill="#f4e7cd"/><text x="921" y="502" text-anchor="middle" style="font:700 21px var(--d)" fill="#6b4b2e">雲林日常</text>`+HERO[s];
 }
 
-// ===== 本季選物 =====
+// ===== 本季選物（v1.3：依山線、平原、海線分區，每個鄉鎮一張卡片）=====
+let zf='all'; // 分區篩選
+function card(r,s){
+  const list=ITEMS.filter((it)=>it.t.includes(r.name)).map((it)=>({it,st:status(it,s)})).sort((a,b)=>RANK[a.st]-RANK[b.st]);
+  const nOn=list.filter((x)=>x.st==='on').length;
+  return `<article class="region"><div class="rh"><h4>${r.name}</h4><span class="tag">${r.tag}</span><span class="count">${list.length} 項・當令 ${nOn} 項</span></div><p class="story">${r.story}${refs(r.src)}</p><ul class="items">${list.map(({it,st})=>`<li class="item${st==='no'?' off':''}">${iconSVG(it.ic)}<div><b>${esc(it.n)}</b><div class="when">${esc(it.w)}</div><div class="desc">${esc(it.d)}${refs(it.src)}</div></div><span class="b ${st}">${BADGE[st]}</span></li>`).join('')}</ul></article>`;
+}
 function renderPicks(s){
   const S=SEASONS[s];
-  $('#picks-sub').textContent=`${S.range}。四個產地，每區至少 4 項；當令品項排在前面。`;
-  $('#regions').innerHTML=REGIONS.map((r)=>{
-    const list=ITEMS.filter((it)=>it.r===r.id).map((it)=>({it,st:status(it,s)})).sort((a,b)=>RANK[a.st]-RANK[b.st]);
-    const nOn=list.filter((x)=>x.st==='on').length;
-    return `<article class="region"><div class="rh"><h3>${r.name}</h3><span class="tag">${r.tag}</span><span class="count">${list.length} 項・當令 ${nOn} 項</span></div><p class="story">${r.story}${refs(r.src)}</p><ul class="items">${list.map(({it,st})=>`<li class="item${st==='no'?' off':''}">${iconSVG(it.ic)}<div><b>${esc(it.n)}</b><div class="when">${esc(it.w)}</div><div class="desc">${esc(it.d)}${refs(it.src)}</div></div><span class="b ${st}">${BADGE[st]}</span></li>`).join('')}</ul></article>`;
+  const nOn=ITEMS.filter((it)=>!it.exp&&inSeason(it,s)).length;
+  $('#picks-sub').textContent=`${S.range}。雲林 ${REGIONS.length} 個鄉鎮市依山線、平原、海線分區，本季共 ${nOn} 項當令；各鄉鎮的當令品項排在前面。`;
+  $('#regions').innerHTML=ZONES.map((z)=>{
+    const towns=REGIONS.filter((r)=>r.z===z.id);
+    return `<section class="zone" data-z="${z.id}"${zf==='all'||zf===z.id?'':' hidden'} aria-labelledby="z-${z.id}"><div class="zone-h"><h3 id="z-${z.id}">${z.n}</h3><span>${z.d}・${towns.length} 個鄉鎮市</span></div><div class="regions">${towns.map((r)=>card(r,s)).join('')}</div></section>`;
   }).join('');
 }
 $('#only').addEventListener('change',(e)=>{$('#regions').classList.toggle('only',e.target.checked)});
+// 分區篩選：只切換顯示，不重繪
+$('#zf').addEventListener('click',(e)=>{const b=e.target.closest('button');if(!b)return;zf=b.dataset.z;
+  $$('#zf button').forEach((x)=>x.setAttribute('aria-pressed',String(x===b)));
+  $$('#regions .zone').forEach((z)=>{z.hidden=!(zf==='all'||zf===z.dataset.z)})});
 
 // ===== 地圖（依容器實際像素繪製，文字維持 13–14px）=====
-const FEAT={};REGIONS.forEach((r)=>r.towns.forEach((t)=>{FEAT[t]=r.id}));
+const FEAT={};REGIONS.forEach((r)=>{FEAT[r.name]=r.id});
 const town=(n)=>MAP.towns.find((t)=>t.name===n);
-let sel=null;
+let sel=null;        // 目前選取的鄉鎮 id
+let rz='mountain';   // 目前顯示的路線（山線／平原／海線）
+const hotTowns=(s)=>new Set(ITEMS.filter((it)=>!it.exp&&inSeason(it,s)).flatMap((it)=>it.t));
 function drawMap(){
   const box=$('#mapfig'),svg=$('#mapsvg');
   const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
   const k=Math.min(W/MAP.w,H/MAP.h),ox=(W-MAP.w*k)/2,oy=(H-MAP.h*k)/2;
   const P=(t)=>[ox+t.cx*k,oy+t.cy*k];
-  const route=ROUTES[cur].map(town);
+  const hot=hotTowns(cur),stops=ROUTES[cur][rz],route=stops.map(town);
   let h=`<g transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)}) scale(${k.toFixed(4)})">`;
-  h+=MAP.towns.map((t)=>{const r=FEAT[t.name];return r?`<path d="${t.d}" class="ft${sel===r?' sel':''}" data-r="${r}" tabindex="0" role="button" aria-label="${SHORT[t.name]}：${R(r).tag}" vector-effect="non-scaling-stroke"/>`:`<path d="${t.d}" class="tw" vector-effect="non-scaling-stroke"/>`}).join('');
+  h+=MAP.towns.map((t)=>{const r=R(FEAT[t.name]),on=hot.has(t.name);
+    return `<path d="${t.d}" class="ft${on?' hot':''}${sel===r.id?' sel':''}" data-r="${r.id}" tabindex="0" role="button" aria-label="${r.short}：${r.tag}${on?'，本季有當令品項':''}" vector-effect="non-scaling-stroke"/>`}).join('');
   h+=`</g>`;
   h+=`<polyline class="rt" points="${route.map((t)=>P(t).map((v)=>v.toFixed(1)).join(',')).join(' ')}"/>`;
-  // YCDC 館舍（斗六館、虎尾館），標在鄉鎮中心附近
-  [['斗六市',0,0],['虎尾鎮',-4,-20]].forEach(([n,dx,dy])=>{const [x,y]=P(town(n));h+=`<rect class="yc" x="${(x+dx-6).toFixed(1)}" y="${(y+dy-6).toFixed(1)}" width="12" height="12" transform="rotate(45 ${(x+dx).toFixed(1)} ${(y+dy).toFixed(1)})"/>`});
-  route.forEach((t,i)=>{const [x,y]=P(t);h+=`<circle class="stop" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12"/><text class="stopn" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${i+1}</text>`});
-  ['崙背鄉','二崙鄉','西螺鎮','虎尾鎮','斗南鎮','古坑鄉','斗六市'].forEach((n)=>{const [x,y]=P(town(n));const [dx,dy,a]=LPOS[n];h+=`<text class="lab" x="${(x+dx).toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="${a}">${SHORT[n]}</text>`});
+  // 已占用的區塊：館舍、站點圓圈、已放好的標籤（用來避免文字重疊）
+  const occ=[],hit=(b)=>occ.some((o)=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+  [['斗六市',0,0],['虎尾鎮',-4,-20]].forEach(([n,dx,dy])=>{const [x,y]=P(town(n)),cx=x+dx,cy=y+dy;
+    h+=`<rect class="yc" x="${(cx-6).toFixed(1)}" y="${(cy-6).toFixed(1)}" width="12" height="12" transform="rotate(45 ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`;occ.push([cx-9,cy-9,cx+9,cy+9])});
+  route.forEach((t,i)=>{const [x,y]=P(t);h+=`<circle class="stop" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12"/><text class="stopn" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${i+1}</text>`;occ.push([x-13,y-13,x+13,y+13])});
+  // 依序嘗試候選位置，放得下才畫；全部重疊就不畫
+  const lab=(n,cls,fs,cands)=>{const [x,y]=P(town(n)),t=SN(n),w=t.length*fs+4,hh=fs+4;
+    for(const [dx,dy,a] of cands){const x0=a==='start'?x+dx:a==='end'?x+dx-w:x+dx-w/2,y0=y+dy-hh/2,b=[x0,y0,x0+w,y0+hh];
+      if(b[0]<0||b[2]>W||b[1]<0||b[3]>H||hit(b))continue;
+      occ.push(b);return `<text class="${cls}" x="${(x+dx).toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="${a}">${t}</text>`}
+    return ''};
+  const around=[[17,0,'start'],[-17,0,'end'],[0,-23,'middle'],[0,23,'middle']];
+  stops.forEach((n)=>{h+=lab(n,'lab',14,around)});
+  // 寬螢幕：其餘鄉鎮也標名稱；窄螢幕只標路線站點，避免擠在一起
+  if(W>=560)MAP.towns.forEach((t)=>{if(!stops.includes(t.name))h+=lab(t.name,'lab min',13,[[0,0,'middle'],[0,-18,'middle'],[0,18,'middle'],[13,0,'start'],[-13,0,'end']])});
   svg.innerHTML=h;
 }
 const mapRO=new ResizeObserver(drawMap);mapRO.observe($('#mapfig'));
 function showInfo(id){
-  sel=id;const r=R(id);const list=ITEMS.filter((it)=>it.r===id);
-  $('#info').innerHTML=`<h3>${r.name}｜${r.tag}</h3><p>${r.story}${refs(r.src)}</p><p class="small" style="margin-top:8px">${SEASONS[cur].n}季：${list.map((it)=>`${esc(it.n)}（${BADGE[status(it,cur)]}）`).join('、')}</p>`;
+  sel=id;const r=R(id),z=ZONES.find((x)=>x.id===r.z);
+  const list=ITEMS.filter((it)=>it.t.includes(r.name)).map((it)=>({it,st:status(it,cur)})).sort((a,b)=>RANK[a.st]-RANK[b.st]);
+  $('#info').innerHTML=`<h3>${r.name}｜${r.tag}</h3><p>${r.story}${refs(r.src)}</p><p class="small" style="margin-top:8px">${z.n}・${SEASONS[cur].n}季：${list.map(({it,st})=>`${esc(it.n)}（${BADGE[st]}）`).join('、')}</p>`;
   // 只切換選取樣式，不重繪地圖，避免鍵盤焦點遺失
   $$('#mapsvg .ft').forEach((p)=>p.classList.toggle('sel',p.dataset.r===id));
 }
 $('#mapsvg').addEventListener('click',(e)=>{const p=e.target.closest('.ft');if(p)showInfo(p.dataset.r)});
 $('#mapsvg').addEventListener('keydown',(e)=>{const p=e.target.closest('.ft');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showInfo(p.dataset.r)}});
 
-// ===== 本季路線 =====
+// ===== 本季路線（v1.3：每季山線、平原、海線三條，用按鈕切換）=====
+$('#rtabs').innerHTML=ZONES.map((z)=>`<button type="button" data-z="${z.id}" aria-pressed="false">${z.n}</button>`).join('');
+$('#rtabs').addEventListener('click',(e)=>{const b=e.target.closest('button');if(!b)return;rz=b.dataset.z;renderRoute(cur);drawMap()});
 function renderRoute(s){
-  const stops=ROUTES[s];
+  const stops=ROUTES[s][rz];
+  $$('#rtabs button').forEach((b)=>b.setAttribute('aria-pressed',String(b.dataset.z===rz)));
   // 每個地名包成不換行的 span，窄螢幕只會在箭頭處換行（地名為固定字串，可安全使用 innerHTML）
-  $('#t-route').innerHTML=`${SEASONS[s].n}季路線：${stops.map((n)=>`<span class="nw">${SHORT[n]}</span>`).join(' → ')}`;
-  $('#stops').innerHTML=stops.map((n)=>{
-    if(n==='虎尾鎮')return `<li><b>虎尾</b><p>起點：高鐵雲林站、YCDC 虎尾館<a class="ref" href="#ref-3">〔3〕</a></p></li>`;
+  $('#t-route').innerHTML=`${SEASONS[s].n}季・${ZONES.find((z)=>z.id===rz).n}：${stops.map((n)=>`<span class="nw">${SN(n)}</span>`).join(' → ')}`;
+  $('#stops').innerHTML=stops.map((n,i)=>{
     const here=ITEMS.filter((it)=>it.t.includes(n));
-    const hot=here.filter((it)=>!it.exp&&inSeason(it,s)).map((it)=>it.n);
-    const all=here.filter((it)=>!it.exp&&it.s==='all').map((it)=>it.n);
-    const exp=here.filter((it)=>it.exp&&(it.s==='all'||inSeason(it,s))).map((it)=>it.n);
-    const parts=[hot.length?`當令：${hot.join('、')}`:'',all.length?`四季：${all.join('、')}`:'',exp.length?`體驗：${exp.join('、')}`:''].filter(Boolean);
-    return `<li><b>${SHORT[n]}</b><p>${parts.join('；')}</p></li>`;
+    const by=(st)=>here.filter((it)=>status(it,s)===st).map((it)=>esc(it.n));
+    const parts=[['當令',by('on')],['四季',by('all')],['體驗',by('exp')],['在地特產',by('loc')]].filter(([,a])=>a.length).map(([k,a])=>`${k}：${a.join('、')}`);
+    const head=i===0?`起點：高鐵雲林站、YCDC 虎尾館<a class="ref" href="#ref-3">〔3〕</a>${parts.length?'。':''}`:'';
+    return `<li><b>${SN(n)}</b><p>${head}${parts.join('；')}</p></li>`;
   }).join('');
 }
 
@@ -590,6 +819,9 @@ document.addEventListener('visibilitychange',startFx);
 // 手機上插畫靠右裁切，讓木箱與當季主角完整出現
 const scene=$('#scene');
 const sceneRO=new ResizeObserver(()=>{scene.setAttribute('preserveAspectRatio',scene.clientWidth<720?'xMaxYMax slice':'xMidYMax slice')});sceneRO.observe(scene);
+
+// ===== 關於區的統計句 =====
+$('#stat').textContent=`目前收錄雲林 ${REGIONS.length} 個鄉鎮市、${ITEMS.length} 項選物，每季提供山線、平原、海線三條選物路線。`;
 
 // ===== 切換季節：更新所有區塊 =====
 function setSeason(s){
